@@ -22,38 +22,56 @@ st.set_page_config(
 # CSS kustom untuk tampilan yang lebih baik
 st.markdown("""
 <style>
-    /* Warna utama */
-    .main {
-        background-color: #0A0A0A;
-        color: #F5F5F5;
+    /* Global Styles */
+    :root {
+        --primary-bg: #0A0A0A;
+        --secondary-bg: #1A1A1A;
+        --text-color: #F5F5F5;
+    }
+    
+    /* Apply dark theme to main content */
+    .stApp {
+        background-color: var(--primary-bg);
+        color: var(--text-color);
     }
     
     /* Sidebar */
-    .css-1d391kg {
-        background-color: #121212 !important;
+    .css-1d391kg, .css-1vq4p4l {
+        background-color: var(--secondary-bg) !important;
     }
     
-    /* Tombol */
+    /* Buttons */
     .stButton>button {
         background-color: #1E88E5;
-        color: white;
-        border: none;
+        color: white !important;
+        border: none !important;
         border-radius: 4px;
         padding: 0.5rem 1rem;
         transition: all 0.3s;
+        font-weight: 500;
     }
     
     .stButton>button:hover {
         background-color: #1565C0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
     
     /* Input fields */
     .stTextInput>div>div>input, 
     .stNumberInput>div>div>input,
-    .stSelectbox>div>div>select {
-        background-color: #1E1E1E;
-        color: #F5F5F5;
-        border: 1px solid #333;
+    .stSelectbox>div>div>select,
+    .stSlider>div>div>div>div>div,
+    .stSlider>div>div>div>div>div>div {
+        background-color: #1E1E1E !important;
+        color: #F5F5F5 !important;
+        border: 1px solid #333 !important;
+    }
+    
+    /* Fix for number input arrows */
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+        -webkit-appearance: none;
+        margin: 0;
     }
     
     /* Slider */
@@ -61,17 +79,41 @@ st.markdown("""
         background-color: #1E88E5 !important;
     }
     
-    /* Header */
-    h1, h2, h3, h4, h5, h6 {
-        color: #FFFFFF !important;
+    /* Text and Headers */
+    h1, h2, h3, h4, h5, h6, p, label, .stMarkdown, .stText, .stAlert, .stException {
+        color: #F5F5F5 !important;
     }
     
-    /* Card */
-    .st-bx {
-        background-color: #1E1E1E;
+    /* Fix for code blocks */
+    pre, code {
+        background-color: #2D2D2D !important;
+        color: #F5F5F5 !important;
+        border-radius: 4px;
+        padding: 0.5em;
+    }
+    
+    /* Cards and Containers */
+    .st-bx, .stAlert, .stException, .stDataFrame, .stTable {
+        background-color: #1E1E1E !important;
         border-radius: 8px;
         padding: 1rem;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        border: 1px solid #333;
+    }
+    
+    /* Fix for dataframes */
+    .stDataFrame {
+        background-color: transparent !important;
+    }
+    
+    /* Fix for expanders */
+    .streamlit-expanderHeader {
+        color: #F5F5F5 !important;
+    }
+    
+    /* Fix for progress bar */
+    .stProgress > div > div > div > div {
+        background-color: #1E88E5 !important;
     }
 </style>
 """, unsafe_allow_html=True)
